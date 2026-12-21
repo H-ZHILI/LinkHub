@@ -1,0 +1,394 @@
+<!--网页的骨架：决定页面有什么内容，定义页面结构和初始内容-->
+
+<!DOCTYPE html>     <!--HTML文档声明，告诉浏览器这是一个HTML5文档-->
+
+<!--html是整个网页根元素,其他页面元素都放在它里面,lang="en"表示当前网页主要使用英语，中文改成"zh-CN"-->
+<html lang="en">
+
+<!--存放网页的配置信息，标题，CSS引用，而不是主要展示给用户的页面信息-->
+<head>
+    <meta charset="UTF-8">
+    <!--主要用于适配不同设备的屏幕-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinkHub</title>
+    <!--HTML与CSS建立联系的关键，
+    link：映入外部资源，
+    rel=:stylesheet"：说明引入的是CSS样式表
+    href：指定CSS文件的位置-->
+    <link rel="stylesheet" href="./css/style.css?v=task71">
+</head>
+
+<!--存放用户真正能够看到的页面
+h1:一级标题，数字越大，标题层级越低-->
+
+<!--自定义HTML属性，用它告诉JavaScript当前页面属于需要身份验证的页面
+通过document.body.dataset.page获取它的值protected-->
+<body class="workspace-page" data-page="protected">    <!--写在标签的自定义属性-->
+    <!-- 身份验证过程中的提示信息 -->
+    <p id="auth-status"
+       role="status"
+       aria-live="polite">
+        Checking authentication...
+    </p>
+
+    <!-- 受保护的主页内容 -->
+    <!-- hidden：验证成功之前不显示主页 -->
+    <main id="protected-app" hidden>
+        <!-- 页面头部 -->
+        <header>
+            <h1>LinkHub</h1>
+            <!-- JavaScript 根据当前用户动态修改 -->
+            <p id="welcome-message">
+                Welcome to LinkHub
+            </p>
+            <!-- 退出登录按钮 -->
+            <button
+                id="logout-button"
+                type="button">
+                Logout
+            </button>
+        </header>
+        <!-- 后端连接状态 -->
+        <section>
+            <h2>Backend Connection</h2>
+            <p id="status">
+                Checking backend...
+            </p>
+        </section>
+        <!-- 平台主要功能区域 -->
+        <section id="workspace">
+            <h2>My Workspace</h2>
+
+            <p>
+                Welcome to your personal knowledge
+                management platform.
+            </p>
+
+            <!-- 收藏展示区域 -->
+            <section id="bookmarks-section">
+
+                <h3>My Bookmarks</h3>
+
+                <!-- 新增收藏表单 -->
+                <section id="bookmark-create-section">
+                    <h4>Add a New Bookmark</h4>
+                    <form id="bookmark-create-form">
+                        <div>
+                            <label for="bookmark-title">
+                                Title
+                            </label>
+                            <input
+                                type="text"
+                                id="bookmark-title"
+                                required
+                                maxlength="200"
+                                placeholder="Enter bookmark title"
+                            >
+                        </div>
+                        <div>
+                            <label for="bookmark-url">
+                                URL
+                            </label>
+                            <input
+                                type="url"
+                                id="bookmark-url"
+                                required
+                                placeholder="https://example.com"
+                            >
+                        </div>
+                        <div>
+                            <label for="bookmark-description">
+                                Description
+                            </label>
+                            <textarea
+                                id="bookmark-description"
+                                placeholder="Enter description"
+                            ></textarea>
+                        </div>
+
+                        <!-- Folder：选择收藏所属文件夹 -->
+                        <div class="bookmark-folder-select">
+                            <label for="bookmark-folder-select">
+                                Folder
+                            </label>
+                            <select id="bookmark-folder-select">
+                                <option value="">
+                                    No folder
+                                </option>
+                            </select>
+
+                        </div>
+                        <!--新增分类下拉框和标签复选框区域，默认是No category，标签全部未选-->
+                        <div class="bookmark-category-field">
+                            <label for="bookmark-category-select">Category</label>
+                            <select id="bookmark-category-select" disabled>
+                                <option value="">No category</option>
+                            </select>
+                        </div>
+
+                        <fieldset id="bookmark-tags-field" disabled>
+                            <legend>Tags</legend>
+                            <div id="bookmark-tag-options" aria-live="polite">Loading tags…</div>
+                        </fieldset>
+
+                        <button type="submit" id="bookmark-submit-button">
+                            Add Bookmark
+                        </button>
+
+                        <button
+                            type="button"
+                            id="bookmark-cancel-edit"
+                            hidden>
+                            Cancel Edit
+                        </button>
+                    </form>
+                    <p
+                        id="bookmark-form-status"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+                </section>
+                <!-- ==========================================
+                     Folder：创建文件夹
+                ========================================== -->
+                <section id="folder-create-section">
+                    <h3>Create a New Folder</h3>
+                    <!-- 创建文件夹表单 -->
+                    <form id="folder-create-form">
+                        <!-- 文件夹名称输入区域 -->
+                        <div>
+                            <label for="folder-name">
+                                Folder Name
+                            </label>
+                            <input
+                                type="text"
+                                id="folder-name"
+                                name="name"
+                                required
+                                minlength="1"
+                                maxlength="100"
+                                placeholder="Enter folder name"
+                            >
+                        </div>
+                        <!-- 创建按钮 -->
+                        <button
+                            type="submit"
+                            id="folder-create-button">
+                            Create Folder
+                        </button>
+                    </form>
+                    <!-- 操作反馈信息 -->
+                    <p
+                        id="folder-form-status"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+                </section>
+
+                <!-- Folder：文件夹列表 -->
+                <section id="folders-section">
+                    <h3 id="folders-heading">My Folders</h3>
+                    <!-- 文件夹加载状态 -->
+                    <p id="folder-list-status"
+                       role="status"
+                       aria-live="polite">
+                    </p>
+                    <!-- 文件夹卡片容器 -->
+                    <div id="folder-list" aria-labelledby="folders-heading">
+                    </div>
+                </section>
+
+                <!-- 分类管理，aria-labelledby 把下方 h3 的文字作为这个区域的名称，供屏幕阅读器识别 -->
+                <section id="categories-section" aria-labelledby="categories-heading">
+                    <h3 id="categories-heading">My Categories</h3>
+                    <!-- 把分类管理控件放在一组。disabled 让组内的输入框和按钮初始不可操作 -->
+                    <fieldset id="category-controls" disabled>
+                         <!-- legend 是这组控件的标题。class 可以用来匹配 CSS 样式 -->
+                        <legend class="category-legend">Manage categories</legend>
+                        <form id="category-create-form">
+                            <div class="category-name-field">
+                                <label for="category-name">Category name</label>
+                                <input id="category-name" type="text" required maxlength="100">
+                            </div>
+                            <button type="submit">Create Category</button>
+                        </form>
+                        <ul id="category-list" aria-label="Categories"></ul>
+                    </fieldset>
+                    <p id="category-status" role="status" aria-live="polite"></p>
+                </section>
+
+                <!-- 标签管理 -->
+                <section id="tags-section" aria-labelledby="tags-heading">
+                    <h3 id="tags-heading">My Tags</h3>
+                    <fieldset id="tag-controls" disabled>
+                        <legend class="category-legend">Manage tags</legend>
+                        <form id="tag-create-form">
+                            <div class="tag-name-field">
+                                <label for="tag-name">Tag name</label>
+                                <input id="tag-name" type="text" required maxlength="100">
+                            </div>
+                            <button type="submit">Create Tag</button>
+                        </form>
+                        <ul id="tag-list" aria-label="Tags"></ul>
+                    </fieldset>
+                    <p id="tag-status" role="status" aria-live="polite"></p>
+                </section>
+
+                <section class="bookmark-query" aria-labelledby="bookmark-query-heading">
+                    <h4 id="bookmark-query-heading">Find bookmarks</h4>
+                    <div class="bookmark-query-filters">
+                        <!-- 收藏文件夹筛选区域 -->
+                        <div class="bookmark-folder-filter">
+
+                            <label for="bookmark-folder-filter">
+                                Filter by folder
+                            </label>
+
+                            <select id="bookmark-folder-filter">
+
+                                <option value="">
+                                    All bookmarks
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- 收藏分类筛选 -->
+                        <div class="bookmark-folder-filter">
+
+                            <label for="bookmark-category-filter">
+                                Filter by category
+                            </label>
+
+                            <select id="bookmark-category-filter">
+                                <option value="">All categories</option>
+                            </select>
+
+                        </div>
+
+                        <!-- 收藏标签筛选 -->
+                        <div class="bookmark-folder-filter">
+
+                            <label for="bookmark-tag-filter">
+                                Filter by tag
+                            </label>
+
+                            <select id="bookmark-tag-filter">
+
+                                <option value="">
+                                    All tags
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- 收藏排序 -->
+                        <div class="bookmark-folder-filter">
+                            <label for="bookmark-sort-by">
+                                Sort by
+                            </label>
+                            <select id="bookmark-sort-by">
+                                <option value="id">ID</option>
+                                <option value="created_at">
+                                    Date added
+                                </option>
+                                <option value="title">
+                                    Title
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div class="bookmark-folder-filter">
+
+                            <label for="bookmark-order-filter">
+                                Order
+                            </label>
+
+                            <select id="bookmark-order-filter">
+
+                                <option value="asc">
+                                    Ascending
+                                </option>
+
+                                <option value="desc">
+                                    Descending
+                                </option>
+
+                            </select>
+
+                        </div>
+                    </div>
+                    <!-- 收藏搜索区域 -->
+                    <form id="bookmark-search-form" class="bookmark-search" role="search">
+
+                        <div class="bookmark-search-field">
+                            <label for="bookmark-search-input">
+                                Search bookmarks
+                            </label>
+
+                            <input
+                                type="search"
+                                id="bookmark-search-input"
+                                name="q"
+                                maxlength="100"
+                                placeholder="Search by title, URL, or description"
+                            >
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="bookmark-search-button">
+                            Search
+                        </button>
+
+                        <button
+                            type="button"
+                            id="bookmark-search-clear">
+                            Clear
+                        </button>
+
+                    </form>
+                </section>
+
+                <!-- 收藏数量 -->
+                <p id="bookmark-count" role="status">
+                    Total: 0
+                </p>
+
+                <!-- 数据加载状态 -->
+                <p
+                    id="bookmark-status"
+                    role="status"
+                    aria-live="polite">
+                    Loading bookmarks...
+                </p>
+
+                <button id="bookmark-retry-button" type="button" hidden>Retry loading data</button>
+
+                <!-- 收藏列表容器，存放动态生成的收藏卡片 -->
+                <div id="bookmark-list">
+                </div>
+
+                <!-- 收藏列表分页区域
+                nav表示页面导航区域-->
+                <nav
+                    id="bookmark-pagination"
+                    class="bookmark-pagination"
+                    aria-label="Bookmark pagination"
+                    hidden>
+                </nav>
+
+            </section>
+
+        </section>
+    </main>
+    <!-- 引入 JavaScript -->
+    <script src="./js/config.js"></script>
+    <script src="./js/app.js?v=task71"></script>
+</body>
+
+</html>

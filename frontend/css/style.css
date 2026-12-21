@@ -1,0 +1,1507 @@
+/*网页的外观：决定页面张什么样（设置字体，颜色，间距，背景和圆角）*/
+/*控制整个网页主题*/
+
+
+/* ==========================================
+   1. 全局基础样式
+========================================== */
+/* 统一盒模型，方便计算元素宽度 */
+* {
+    box-sizing: border-box;
+}
+
+/* 原有首页基础样式，保留 */
+body {
+    font-family: Arial, sans-serif;/*设置字体*/
+    margin: 40px;/*设置外边距，四个方向都是40像素*/
+    background-color: #f5f7fa;/*十六进制颜色表示法，设置背景颜色，六位数字分别描述红绿蓝*/
+}
+h1 {
+    color: #2563eb;
+}
+#status {
+    padding: 15px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+/* ==========================================
+   2. 登录页面整体布局
+========================================== */
+
+body.login-page {
+    /* 页面至少占据整个屏幕高度 */
+    min-height: 100vh;
+    /* 去除原有外边距 */
+    margin: 0;
+    /* 使用 Flexbox 布局，三个属性组合起来，实现水平和垂直居中 */
+    display: flex; /*开启弹性布局*/
+    /* 水平居中 */
+    justify-content: center; /*控制主轴方向对齐*/
+    /* 垂直居中 */
+    align-items: center; /*控制交叉轴方向对齐*/
+    /* 页面边缘留出空间 */
+    padding: 24px;
+    background-color: #f1f5f9;
+}
+
+/* ==========================================
+   3. 登录卡片
+========================================== */
+
+/*表示选择class="login-page"元素内部的所有main元素*/
+.login-page main {
+    /* 最大宽度，宽度尽可能占满可用空间，但最大不超过440px */
+    width: 100%;
+    max-width: 440px;
+    /* 内边距 */
+    padding: 36px;
+    /* 白色背景 */
+    background-color: white;
+    /* 圆角 */
+    border-radius: 16px;
+    /* 阴影 */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   4. 页面标题
+========================================== */
+
+.login-page header {
+    margin-bottom: 28px;
+}
+.login-page header h1 {
+    margin: 0 0 8px;
+    font-size: 32px;/*字体大小*/
+    color: #2563eb;
+}
+.login-page header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* ==========================================
+   5. 后端连接状态
+========================================== */
+
+.login-page section:first-of-type {
+    margin-bottom: 28px;
+}
+.login-page section h2 {
+    font-size: 20px;
+    color: #1e293b;
+    margin-bottom: 12px;
+}
+.login-page #status {
+    padding: 12px;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #475569;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   6. 登录表单
+========================================== */
+#login-form {
+    display: flex;
+
+    /* 表单内部元素纵向排列 */
+    flex-direction: column;
+
+    /* 元素之间的间距 */
+    gap: 18px;
+}
+
+/* 每个输入区域 */
+#login-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* 输入框标签 */
+#login-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* 用户名和密码输入框 */
+#login-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 鼠标点击输入框时的效果
+表示选择登录表单中当前获得焦点的输入框*/
+#login-form input:focus {
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ==========================================
+   7. 登录按钮
+========================================== */
+/*表示选择ID为login-button元素*/
+#login-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 4px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;/*让颜色变化平滑而不是瞬间改变*/
+}
+
+/* 鼠标悬停效果 */
+#login-button:hover {
+    background-color: #1d4ed8;
+}
+/* 鼠标点击效果 */
+#login-button:active {
+    transform: scale(0.99);
+}
+
+/* ==========================================
+   8. 登录反馈信息
+========================================== */
+#login-message {
+    min-height: 20px;
+    margin: 0;
+    font-size: 13px;
+    color: #dc2626;
+}
+
+/* ==========================================
+   9. 响应式布局
+========================================== */
+/*表示当前屏幕宽度不超过480px时，执行里面CSS规则*/
+@media (max-width: 480px) {
+    body.login-page {
+        padding: 16px;
+    }
+    .login-page main {
+        padding: 24px;
+    }
+    .login-page header h1 {
+        font-size: 28px;
+    }
+
+}
+
+/* 登录验证成功 */
+#login-message.success {
+    color: #16a34a;
+}
+
+/* 登录验证失败 */
+#login-message.error {
+    color: #dc2626;
+}
+
+#login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Logout 按钮 */
+#logout-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    background-color: white;
+    color: #1f2937;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* 未登录时隐藏 Logout 按钮 */
+#logout-button[hidden] {
+    display: none !important;
+}
+
+/* 鼠标悬停 */
+#logout-button:hover {
+    background-color: #f3f4f6;
+}
+
+
+/* ==========================================
+   10. 注册表单
+========================================== */
+
+#register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* 每个输入区域 */
+#register-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* 输入框标签 */
+#register-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* 输入框 */
+#register-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 输入框获得焦点 */
+#register-form input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* 注册按钮 */
+#register-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 4px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#register-button:hover {
+    background-color: #1d4ed8;
+}
+
+#register-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* 注册反馈信息 */
+#register-message {
+    min-height: 20px;
+    margin: 0;
+    font-size: 13px;
+}
+
+#register-message.success {
+    color: #16a34a;
+}
+
+#register-message.error {
+    color: #dc2626;
+}
+
+/* 登录和注册页面之间的导航 */
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.auth-switch a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/*
+    Profile Page Styles
+*/
+
+/* 个人中心主容器 */
+.profile-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 32px;
+
+    background: #ffffff;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* 页面标题 */
+.profile-header {
+    margin-bottom: 28px;
+}
+
+.profile-header h2 {
+    margin-bottom: 10px;
+    color: #1e293b;
+    font-size: 28px;
+}
+
+.profile-header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* 个人资料网格 */
+.profile-grid {
+    display: grid;  /*启用网格布局*/
+    grid-template-columns: repeat(2, 1fr); /*创建两列，每列平分可用空间*/
+    gap: 20px;  /*卡片之间间隔20px*/
+}
+
+/* 单项资料卡片 */
+.profile-item {
+    padding: 20px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    transition: all 0.2s ease;
+}
+
+/* 鼠标悬停效果 */
+.profile-item:hover {
+    border-color: #93c5fd;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* 字段名称 */
+.profile-label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #64748b;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 字段内容 */
+.profile-value {
+    margin: 0;
+
+    color: #1e293b;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    word-break: break-word;
+}
+
+/* 账户激活状态 */
+.profile-value.active {
+    color: #16a34a;
+    font-weight: 700;
+}
+
+/* 账户未激活状态 */
+.profile-value.inactive {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+/* 小屏幕响应式布局 */
+@media (max-width: 768px) {
+
+    .profile-section {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .profile-header h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* ==========================================
+   Profile：个人资料编辑样式
+========================================== */
+
+/* Profile 标题区域 */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* 编辑按钮和保存按钮 */
+.profile-edit-button,
+#save-profile-button {
+    padding: 12px 20px;
+
+    background-color: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+/* 鼠标悬停 */
+.profile-edit-button:hover,
+#save-profile-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* 取消按钮 */
+#cancel-profile-edit-button {
+    padding: 12px 20px;
+
+    background-color: white;
+    color: #334155;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+#cancel-profile-edit-button:hover {
+    background-color: #f1f5f9;
+}
+
+/* 编辑表单 */
+.profile-edit-form {
+    display: grid;
+    gap: 20px;
+    max-width: 620px;
+}
+
+/* 确保 hidden 属性有效 */
+#profile-view[hidden],
+#profile-edit-form[hidden],
+#edit-profile-button[hidden] {
+    display: none !important;
+}
+
+/* 输入区域 */
+.profile-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* 表单标签 */
+.profile-form-field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 表单输入框 */
+.profile-form-field input {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 输入框获得焦点 */
+.profile-form-field input:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* 表单操作按钮区域 */
+.profile-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* 操作反馈 */
+#profile-message {
+    min-height: 20px;
+    margin: 0 0 18px;
+    font-size: 14px;
+}
+
+/* 成功 */
+#profile-message.success {
+    color: #16a34a;
+}
+
+/* 失败 */
+#profile-message.error {
+    color: #dc2626;
+}
+
+/* 禁用状态 */
+#save-profile-button:disabled,
+#cancel-profile-edit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+
+    .profile-header {
+        align-items: flex-start;
+    }
+
+    .profile-form-actions {
+        flex-direction: column;
+    }
+
+    .profile-edit-form {
+        max-width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   Profile：修改密码样式
+========================================== */
+
+/* 安全设置区域 */
+.profile-security-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+}
+/* 安全设置标题 */
+.profile-security-section h3 {
+    color: #1e293b;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+/* 安全设置说明 */
+.profile-security-section > p {
+    color: #64748b;
+    font-size: 14px;
+}
+/* 修改密码按钮 */
+#change-password-button {
+    padding: 12px 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* 修改密码按钮悬停 */
+#change-password-button:hover {
+    background-color: #1d4ed8;
+}
+/* 取消修改密码 */
+#cancel-password-change-button {
+    padding: 12px 20px;
+    background-color: white;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* 取消按钮悬停 */
+#cancel-password-change-button:hover {
+    background-color: #f1f5f9;
+}
+/* 修改密码消息 */
+#password-message {
+    min-height: 20px;
+    margin: 12px 0;
+    font-size: 14px;
+}
+/* 成功提示 */
+#password-message.success {
+    color: #16a34a;
+}
+/* 错误提示 */
+#password-message.error {
+    color: #dc2626;
+}
+/* 禁止重复提交 */
+#change-password-button:disabled,
+#cancel-password-change-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* 确保 hidden 属性生效 */
+#password-change-form[hidden],
+#toggle-password-form-button[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   Bookmark List Styling
+========================================== */
+
+/* 收藏列表容器 */
+#bookmark-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* 收藏卡片 */
+.bookmark-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s ease;
+}
+
+/* 鼠标悬停效果 */
+.bookmark-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+
+/* 收藏标题 */
+.bookmark-title {
+    margin: 0 0 12px;
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* 收藏网址 */
+.bookmark-url {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #2563eb;
+    font-size: 15px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.bookmark-url:hover {
+    text-decoration: underline;
+}
+
+/* 收藏描述 */
+.bookmark-description {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* 空收藏状态 */
+.bookmark-empty {
+    padding: 30px 20px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    color: #64748b;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* 响应式适配 */
+@media (max-width: 600px) {
+    .bookmark-card {
+        padding: 16px;
+    }
+    .bookmark-title {
+        font-size: 16px;
+    }
+    .bookmark-url {
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================
+   Bookmark：关键词搜索区域
+========================================== */
+.bookmark-search {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin: 18px 0 20px;
+    flex-wrap: wrap;
+}
+/* 搜索输入区域 */
+.bookmark-search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 220px;
+}
+/* 搜索标签 */
+.bookmark-search label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+/* 搜索输入框 */
+.bookmark-search input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* 输入框获得焦点 */
+.bookmark-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+/* 搜索和清空按钮 */
+.bookmark-search button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* 搜索按钮 */
+#bookmark-search-button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+}
+#bookmark-search-button:hover {
+    background-color: #1d4ed8;
+}
+/* 清空按钮 */
+#bookmark-search-clear {
+    background-color: white;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+#bookmark-search-clear:hover {
+    background-color: #f1f5f9;
+}
+/* 移动端适配 */
+@media (max-width: 600px) {
+
+    .bookmark-search {
+        align-items: stretch;
+    }
+    .bookmark-search-field {
+        flex-basis: 100%;
+    }
+    .bookmark-search button {
+        flex: 1;
+    }
+}
+
+/* ==========================================
+   Bookmark：新增收藏表单
+========================================== */
+#bookmark-create-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+}
+#bookmark-create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+#bookmark-create-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+#bookmark-create-form select,
+#bookmark-create-form input,
+#bookmark-create-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+#bookmark-create-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+#bookmark-form-status {
+    margin-top: 12px;
+}
+
+/* 收藏操作区域 */
+.bookmark-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+/* 编辑按钮 */
+.bookmark-edit-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+.bookmark-edit-button:hover {
+    background: #1d4ed8;
+}
+/* 取消编辑按钮 */
+#bookmark-cancel-edit {
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   Folder：创建文件夹样式
+========================================== */
+/* 创建文件夹整体区域
+#表示通过HTML元素的id属性定位元素
+*/
+#folder-create-section {
+    margin: 24px 0;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+/* 区域标题 */
+#folder-create-section h3 {
+    margin: 0 0 20px;
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 600;
+}
+/* 创建文件夹表单 */
+#folder-create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+/* 输入区域 */
+#folder-create-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+/* 输入框标签 */
+#folder-create-form label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+/* 文件夹名称输入框 */
+#folder-name {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* 输入框获得焦点 */
+#folder-name:focus {
+    border-color: #2563eb;
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+/* 创建文件夹按钮 */
+#folder-create-button {
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+/* 鼠标悬停 */
+#folder-create-button:hover {
+    background-color: #1d4ed8;
+}
+/* 按钮禁用状态 */
+#folder-create-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+/* 文件夹操作反馈 */
+#folder-form-status {
+    min-height: 20px;
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+}
+/* 没有提示信息时隐藏 */
+#folder-form-status:empty {
+    display: none;
+}
+/* 移动端适配 */
+@media (max-width: 600px) {
+
+    #folder-create-section {
+        padding: 18px;
+    }
+    #folder-create-section h3 {
+        font-size: 18px;
+    }
+    #folder-name {
+        font-size: 14px;
+    }
+}
+
+
+/* ==========================================
+   Folder：文件夹列表
+========================================== */
+#folders-section {
+    margin: 24px 0;
+}
+#folders-section h3 {
+    margin-bottom: 18px;
+    color: #1e293b;
+    font-size: 20px;
+}
+/* 文件夹网格 */
+#folder-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(220px, 1fr)
+    );
+    gap: 16px;
+}
+/* 文件夹卡片 */
+.folder-card {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        transform 0.2s;
+}
+/* 鼠标悬停 */
+.folder-card:hover {
+    border-color: #93c5fd;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.06);
+    transform: translateY(-2px);
+}
+/* 文件夹图标 */
+.folder-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 28px;
+}
+/* 文件夹名称 */
+.folder-title {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 17px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+/* 收藏数量 */
+.folder-count {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+/* 空状态 */
+.folder-empty {
+    padding: 24px;
+    color: #64748b;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+}
+/* 加载状态 */
+#folder-list-status {
+    color: #64748b;
+    font-size: 14px;
+}
+/* 移动端 */
+@media (max-width: 600px) {
+    #folder-list {
+        grid-template-columns: 1fr;
+    }
+    .folder-card {
+        padding: 16px;
+    }
+}
+
+
+/* ==========================================
+   Folder：文件夹操作按钮
+========================================== */
+.folder-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+/* Rename 按钮 */
+.folder-rename-button {
+    padding: 8px 16px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.folder-rename-button:hover {
+    background-color: #1d4ed8;
+}
+/* Delete 按钮 */
+.folder-delete-button {
+    padding: 8px 16px;
+    background-color: white;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.folder-delete-button:hover {
+    background-color: #fef2f2;
+}
+/* 禁用状态 */
+.folder-rename-button:disabled,
+.folder-delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* 移动端 */
+@media (max-width: 600px) {
+    .folder-actions {
+        flex-wrap: wrap;
+    }
+    .folder-actions button {
+        flex: 1;
+    }
+}
+
+/* 分类与标签管理 */
+#categories-section,
+#tags-section {
+    margin: 24px 0;
+    padding: clamp(12px, 3vw, 24px);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+#categories-section h3,
+#tags-section h3 {
+    margin: 0 0 12px;
+}
+
+#category-controls,
+#tag-controls {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.category-legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+#category-create-form,
+#tag-create-form,
+.category-card,
+.tag-card,
+.category-actions,
+.tag-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#category-create-form,
+#tag-create-form {
+    align-items: end;
+    margin-bottom: 12px;
+}
+
+.category-name-field,
+.tag-name-field {
+    display: grid;
+    gap: 6px;
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+#category-name,
+#tag-name {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font: inherit;
+}
+
+#category-list,
+#tag-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.category-card,
+.tag-card {
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+#categories-section button,
+#tags-section button {
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1e40af;
+    font: inherit;
+    cursor: pointer;
+}
+
+#categories-section button:disabled,
+#tags-section button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+#categories-section .category-filter-button,
+#tags-section .tag-filter-button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+    font-weight: 600;
+}
+
+#categories-section .category-delete-button,
+#tags-section .tag-delete-button {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.category-empty,
+.tag-empty,
+#category-status,
+#tag-status {
+    color: #475569;
+}
+
+#category-status:empty,
+#tag-status:empty {
+    margin: 0;
+}
+
+#tags-section .tag-filter-button {
+    border-radius: 999px;
+}
+
+/* 收藏表单：分类单选和标签多选 */
+#bookmark-category-select {
+    box-sizing: border-box;
+    font: inherit;
+}
+
+#bookmark-tags-field {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+#bookmark-tag-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.bookmark-tag-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+#bookmark-tag-options input[type="checkbox"] {
+    flex: none;
+    width: auto;
+    margin: 0;
+    accent-color: #2563eb;
+}
+
+.bookmark-tag-option:has(:checked) {
+    border-color: #93c5fd;
+    background: #eff6ff;
+}
+
+/* 收藏的组合筛选与排序 */
+.bookmark-query {
+    margin: 24px 0 12px;
+    padding: clamp(12px, 3vw, 20px);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bookmark-query h4 {
+    margin: 0 0 12px;
+}
+
+.bookmark-query-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+    gap: 10px;
+}
+
+.bookmark-query .bookmark-folder-filter {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.bookmark-query select {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+.bookmark-query select:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+#bookmark-list[aria-busy="true"] {
+    opacity: 0.65;
+}
+
+/* 工作区布局、键盘焦点和操作反馈 */
+.workspace-page {
+    margin: 0;
+    padding: clamp(12px, 4vw, 40px);
+}
+
+.workspace-page #protected-app {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    min-width: 0;
+}
+
+.workspace-page #protected-app > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+.workspace-page header #logout-button {
+    width: auto;
+    margin: 0;
+}
+
+.workspace-page #welcome-message,
+.workspace-page #status,
+.workspace-page [role="status"] {
+    overflow-wrap: anywhere;
+}
+
+.workspace-page :is(.bookmark-card, .folder-card, .category-card, .tag-card) {
+    min-width: 0;
+}
+
+.workspace-page :is(.bookmark-actions, .folder-actions, .bookmark-pagination) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.workspace-page .bookmark-pagination {
+    margin-top: 16px;
+}
+
+.workspace-page :is(button, select, input, textarea):focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.workspace-page button {
+    min-height: 38px;
+}
+
+.workspace-page button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+#bookmark-submit-button,
+#bookmark-retry-button {
+    padding: 8px 14px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bookmark-delete-button,
+.bookmark-page-button {
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #1e293b;
+    font: inherit;
+    cursor: pointer;
+}
+
+.bookmark-delete-button {
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.bookmark-page-button.is-current:disabled {
+    background: #dbeafe;
+    color: #1e40af;
+    opacity: 1;
+}
+
+#bookmark-retry-button {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .workspace-page #protected-app > header {
+        align-items: baseline;
+    }
+
+    .workspace-page button {
+        min-height: 44px;
+    }
+
+    .workspace-page :is(input:not([type="checkbox"]), textarea, select) {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .workspace-page .bookmark-actions button {
+        flex: 1 1 auto;
+    }
+}

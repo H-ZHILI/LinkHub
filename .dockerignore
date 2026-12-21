@@ -1,0 +1,78 @@
+# ==================================================
+# LinkHub Docker Build Context Configuration
+# Task 7.3.2
+# ==================================================
+
+# 1. Python Virtual Environment
+# 排除本地 Python 虚拟环境
+# Docker 镜像将在 Linux 环境中重新安装 Python 依赖
+.venv/
+venv/
+env/
+
+# 2. IDE and Editor Configuration
+# 排除 PyCharm 和 VS Code 的本地开发配置
+.idea/
+.vscode/
+
+# 3. Git Metadata
+# 排除 Git 仓库元数据及版本历史
+.git/
+
+# 4. Python Cache Files
+# 排除任意目录层级的 Python 缓存目录
+**/__pycache__/
+
+# 排除 Python 编译产生的字节码文件
+**/*.pyc
+**/*.pyo
+
+# 5. Testing Cache
+# 排除 pytest 缓存，但保留自动化测试源代码
+**/.pytest_cache/
+
+# 排除测试覆盖率报告及缓存
+.coverage
+.coverage.*
+htmlcov/
+
+# 6. Database Backup
+# 排除数据库备份目录
+backups/
+
+# 7. SQLite Database Files
+# 排除任意目录层级的 SQLite 数据库文件
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+
+# 排除 SQLite 运行过程中产生的辅助文件
+**/*-wal
+**/*-shm
+**/*-journal
+
+# 8. Log Files
+# 排除日志文件及根目录下的日志目录
+**/*.log
+logs/
+
+# 9. Environment Variables and Secrets
+# 排除可能包含密钥和敏感配置的环境变量文件
+**/.env*
+
+# 保留根目录下不包含真实密钥的环境变量示例文件
+!.env.example
+
+# 10. Operating System Files
+# 排除操作系统自动生成的文件
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+
+# 11. Archive Files
+# 排除项目压缩包及归档文件
+**/*.zip
+**/*.rar
+**/*.7z
+**/*.tar
+**/*.tar.gz

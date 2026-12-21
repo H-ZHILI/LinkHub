@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Profile - LinkHub</title>
+    <link rel="stylesheet"
+          href="./css/style.css?v=task71">
+</head>
+
+<body data-page="protected">
+    <!-- 身份验证状态 -->
+    <p id="auth-status"
+       role="status"
+       aria-live="polite">
+        Checking authentication...
+    </p>
+    <!-- 受保护的个人中心 -->
+    <main id="protected-app" hidden>
+        <header>
+            <h1>LinkHub</h1>
+            <p id="welcome-message">
+                Welcome to LinkHub
+            </p>
+            <!-- 页面导航 -->
+            <nav class="app-nav">
+                <a href="./index.html">
+                    Workspace
+                </a>
+                <a href="./profile.html"
+                   aria-current="page">
+                    Profile
+                </a>
+            </nav>
+            <!-- 退出登录 -->
+            <button
+                id="logout-button"
+                type="button">
+                Logout
+            </button>
+        </header>
+        <!-- 个人资料 -->
+        <section id="profile-page" class="profile-section">
+
+            <!-- 页面标题 -->
+            <div class="profile-header">
+
+                <div>
+                    <h2>My Profile</h2>
+                    <p>View your personal account information.</p>
+                </div>
+
+                <!-- 编辑资料按钮 -->
+                <button
+                    type="button"
+                    id="edit-profile-button"
+                    class="profile-edit-button">
+                    Edit Profile
+                </button>
+
+            </div>
+
+            <!-- 操作结果提示 -->
+            <p
+                id="profile-message"
+                role="status"
+                aria-live="polite">
+            </p>
+
+            <!-- ==================================
+                 个人资料展示区域
+            ================================== -->
+
+            <div
+                id="profile-view"
+                class="profile-grid">
+
+                <div class="profile-item">
+                    <span class="profile-label">User ID</span>
+                    <p id="profile-id" class="profile-value">-</p>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Account Status</span>
+                    <p id="profile-status" class="profile-value">-</p>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Username</span>
+                    <p id="profile-username" class="profile-value">-</p>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Email</span>
+                    <p id="profile-email" class="profile-value">-</p>
+                </div>
+
+                <div class="profile-item">
+                    <span class="profile-label">Registration Date</span>
+                    <p id="profile-created-at" class="profile-value">-</p>
+                </div>
+
+            </div>
+
+            <!-- ==================================
+                 个人资料编辑区域
+            ================================== -->
+
+            <form
+                id="profile-edit-form"
+                class="profile-edit-form"
+                hidden>
+
+                <!-- 用户名 -->
+                <div class="profile-form-field">
+
+                    <label for="edit-username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="edit-username"
+                        name="username"
+                        minlength="3"
+                        maxlength="50"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <!-- 邮箱 -->
+                <div class="profile-form-field">
+
+                    <label for="edit-email">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="edit-email"
+                        name="email"
+                        minlength="5"
+                        maxlength="255"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="profile-form-actions">
+
+                    <button
+                        type="submit"
+                        id="save-profile-button">
+                        Save Changes
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancel-profile-edit-button">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- ==================================
+                 修改密码区域
+            ================================== -->
+
+            <div class="profile-security-section">
+
+                <h3>Security Settings</h3>
+
+                <p>Manage your account security.</p>
+
+                <!-- 修改密码入口 -->
+                <button
+                    type="button"
+                    id="toggle-password-form-button"
+                    class="profile-edit-button">
+
+                    Change Password
+
+                </button>
+
+                <!-- 密码修改反馈信息 -->
+                <p
+                    id="password-message"
+                    role="status"
+                    aria-live="polite">
+                </p>
+
+                <!-- 修改密码表单 -->
+                <form
+                    id="password-change-form"
+                    class="profile-edit-form"
+                    hidden>
+
+                    <!-- 当前密码 -->
+                    <div class="profile-form-field">
+
+                        <label for="current-password">
+                            Current Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="current-password"
+                            name="current_password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- 新密码 -->
+                    <div class="profile-form-field">
+
+                        <label for="new-password">
+                            New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="new-password"
+                            name="new_password"
+                            minlength="8"
+                            maxlength="128"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- 确认新密码 -->
+                    <div class="profile-form-field">
+
+                        <label for="confirm-new-password">
+                            Confirm New Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirm-new-password"
+                            name="confirm_new_password"
+                            minlength="8"
+                            maxlength="128"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="profile-form-actions">
+
+                        <button
+                            type="submit"
+                            id="change-password-button">
+
+                            Change Password
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-password-change-button">
+
+                            Cancel
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+    </main>
+    <!-- JS -->
+    <script src="./js/config.js"></script>
+    <script src="./js/app.js?v=task71"></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<!--只显示在标签页-->
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 适配不同屏幕尺寸 -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - LinkHub</title>
+
+    <!-- 引入现有 CSS 文件 -->
+    <link rel="stylesheet" href="./css/style.css?v=task71">
+
+</head>
+
+<!--给页面的body元素添加一个名为login-page的CSS类名，class：HTML属性用来指定类名
+可以通过类名为它设置专门的样式-->
+<body class="login-page">
+
+    <!-- 页面主要内容 -->
+    <main>
+
+        <!-- 品牌名称，页面头部 -->
+        <header>
+            <h1>LinkHub</h1>
+            <p>Personal Knowledge Management Platform</p>
+        </header>
+
+
+        <!-- 后端连接状态，页面功能区域 -->
+        <section>
+
+            <h2>Backend Connection</h2>
+
+            <!-- app.js 会通过 JavaScript 修改这里的内容 -->
+            <p id="status">Checking backend...</p>
+
+        </section>
+
+
+        <!-- 用户登录区域 -->
+        <section>
+
+            <h2>Welcome Back</h2>
+
+            <p>Please sign in to your account.</p>
+
+
+            <!-- 登录表单，表单容器 -->
+            <form id="login-form">
+
+                <!-- 用户名 -->
+                <div>
+                    <!--输入框说明文字-->
+                    <label for="username">
+                        Username
+                    </label>
+<!--id方便JavaScript使用document.querySelector()找到输入框
+name是表单提交时使用的字段名称，required标识输入框不能为空-->
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 密码 -->
+                <div>
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- 登录按钮 -->
+                <!-- 暂时使用 button只是普通按钮不会自动提交表单
+                ，submit会触发表单提交事件，下一节再绑定 JavaScript 事件 -->
+                <button
+                    type="submit"
+                    id="login-button"
+                >
+                    Sign In
+                </button>
+
+
+                <!-- 显示登录成功或失败信息 -->
+                <p
+                    id="login-message"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+            <!-- Logout 按钮 -->
+            <!--id让JavaScript能找到这个按钮
+            type="button"避免触发表单提交
+            hidden初始隐藏，登录成功后再显示-->
+            <button
+                id="logout-button"
+                type="button"
+                hidden
+            >
+                Logout
+            </button>
+            <!--只有Create Account可以点击，点击后跳转register.html进行注册-->
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="./register.html">Create Account</a>
+            </p>
+        </section>
+
+    </main>
+
+
+    <!-- 引入 JavaScript 模块 -->
+    <script src="./js/config.js"></script>
+    <script src="./js/app.js?v=task71"></script>
+
+</body>
+
+</html>

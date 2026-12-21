@@ -1,0 +1,90 @@
+#统一编排后端和前端服务
+name: linkhub
+
+services:
+  # 仅在启动前调整 SQLite 卷的所有权，业务进程始终使用非 root 用户。
+  volume-init:
+    image: linkhub-backend:compose
+    user: "0:0"
+    command: ["sh", "-c", "chown 10001:10001 /app/data /app/data/linkhub.db* 2>/dev/null || chown 10001:10001 /app/data"]
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - linkhub-data:/app/data
+  backend:
+    # 后端异常退出时自动恢复，手动停止仍保持停止状态。
+    restart: unless-stopped
+    init: true
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: linkhub-backend:compose
+    environment:
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY is required}
+      # 数据库路径固定在持久化 Volume 内，避免容器重建后切换到临时文件。
+      LINKHUB_DB_PATH: /app/data/linkhub.db
+    depends_on:
+      volume-init:
+        condition: service_completed_successfully
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    cpus: 2.0
+    pids_limit: 256
+    command: >-
+      sh -c "alembic upgrade head &&
+      exec uvicorn main:app --host 0.0.0.0 --port 8000"
+    volumes:
+      - linkhub-data:/app/data
+    expose:
+      - "8000"
+    healthcheck:
+      # 使用单行数组，避免 YAML 将 Python 参数 -c 解析成嵌套序列。
+      test: ["CMD", "python", "-c", "import urllib.request; response = urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3); raise SystemExit(0 if response.status == 200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      linkhub-network:
+        aliases:
+          # 与 frontend/nginx.conf 中的 upstream 名称保持一致。
+          - linkhub-backend
+
+  frontend:
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 128
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: linkhub-frontend:compose
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_BIND:-127.0.0.1}:${FRONTEND_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--quiet", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    networks:
+      - linkhub-network
+
+volumes:
+  # 必须预先创建并复用现有业务 Volume，避免 Compose 自动创建空数据库卷。
+  linkhub-data:
+    external: true
+    name: ${LINKHUB_VOLUME:-linkhub-data}
+
+networks:
+  linkhub-network:
+    name: ${COMPOSE_NETWORK_NAME:-linkhub-network}

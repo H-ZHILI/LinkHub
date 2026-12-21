@@ -1,0 +1,9 @@
+# 前端镜像只需要页面、样式、脚本和 Nginx 配置。
+.dockerignore
+Dockerfile
+README.md
+**/.DS_Store
+**/Thumbs.db
+**/*.log
+node_modules/
+dist/
