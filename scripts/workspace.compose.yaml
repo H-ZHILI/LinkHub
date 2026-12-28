@@ -1,0 +1,14 @@
+# 仅与根 compose.yaml 合用。!override 确保不会同时发布日常端口。
+name: lh-workspace-e2e
+services:
+  frontend:
+    image: linkhub-frontend:workspace-e2e
+    ports: !override
+      - "127.0.0.1:18744:8080"
+volumes:
+  linkhub-data:
+    external: true
+    name: lh-workspace-e2e-test
+networks:
+  linkhub-network:
+    name: lh-workspace-e2e-net
